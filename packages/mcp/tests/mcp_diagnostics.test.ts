@@ -21,6 +21,9 @@ test("registerManual sends MCP diagnostics to stderr", async () => {
     expect(stderr).toHaveBeenCalledWith(
       "[McpCommunicationProtocol] Registering MCP manual 'local_manual' by discovering tools.",
     );
+    expect(stderr.mock.calls.map(([message]) => message)).toContain(
+      "[McpCommunicationProtocol Error] MCP call template has no servers configured.",
+    );
   } finally {
     stdout.mockRestore();
     stderr.mockRestore();
