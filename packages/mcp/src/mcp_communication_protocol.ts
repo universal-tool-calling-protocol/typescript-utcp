@@ -171,7 +171,7 @@ export class McpCommunicationProtocol implements CommunicationProtocol {
   }
 
   private _logInfo(message: string): void {
-    console.log(`[McpCommunicationProtocol] ${message}`);
+    console.error(`[McpCommunicationProtocol] ${message}`);
   }
 
   private _logError(message: string, error?: any): void {
